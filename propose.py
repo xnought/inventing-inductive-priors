@@ -18,7 +18,7 @@ import torch
 import prior_bench as pb
 
 ROOT = Path(__file__).parent
-CAND, RES = ROOT / "candidates", ROOT / "results.jsonl"
+CAND, RES = ROOT / "candidates", ROOT / "results_family.jsonl"  # v1 single-dataset results: results.jsonl
 CAND.mkdir(exist_ok=True)
 MAX_PARAMS = 200_000
 
@@ -40,8 +40,10 @@ def score(path):
         assert out.shape == (2, 10), f"output shape {tuple(out.shape)}"
         assert rec["params"] <= MAX_PARAMS, f"too many params ({rec['params']})"
         for n in (100, 300):
-            mean, lo, hi = pb.score(make, n)
-            rec[f"acc{n}"] = round(mean, 4)
+            mean, per = pb.score_family(make, n, pb.SEARCH_SETS)
+            rec[f"acc{n}"], rec[f"per{n}"] = round(mean, 4), per
+        # held-out family: recorded for us, never shown to the proposer
+        rec["heldout100"] = round(pb.score_family(make, 100, pb.HELDOUT_SETS)[0], 4)
         rec["img_s"] = round(pb.throughput(make))
     except Exception as e:
         rec["error"] = "".join(traceback.format_exception_only(e)).strip()[-400:]
@@ -62,15 +64,19 @@ def pareto(rs):
 
 PROMPT = """You are searching for neural-network inductive priors on ONE fixed problem.
 
-Problem: 10-way digit classification. Inputs are 14x14 grayscale MNIST digits, each randomly
-shifted by up to 3 pixels at train and test time. Training sets are tiny (100 or 300 images).
+Problem: a FAMILY of 10-way image classification datasets, all 14x14 grayscale in [0,1]:
+handwritten digits, clothing photos, Japanese cursive characters, handwritten letters.
+Each image is randomly shifted by up to 3 pixels at train and test time. Training sets are
+tiny (100 or 300 images). A model is trained from scratch on each dataset separately; its
+score is the MEAN accuracy across the family, so a prior must work on all of them, and the
+final judgment also uses other image datasets you do not see.
 Every model trains with AdamW + OneCycle for exactly 2,000 steps of batch 64. Max {max_params} params.
 
 Score has two axes, and we want the Pareto front:
-  - acc100 / acc300: mean test accuracy over 3 seeds at N=100 / N=300 (sample efficiency)
+  - acc100 / acc300: test accuracy at N=100 / N=300, averaged over the family and 2 seeds
   - img_s: training images per second on an Apple-silicon GPU (MPS), batch 256 (throughput)
 
-Results so far (name, params, acc100, acc300, img_s, or error):
+Results so far (name, params, acc100, acc300, img_s, per-dataset acc100, or error):
 {table}
 
 Current Pareto front (acc100 vs img_s): {front}
@@ -92,7 +98,7 @@ def propose(round_no):
     rs = results()
     table = "\n".join(
         f"{r['name']}: " + (f"error {r['error'][:120]}" if "error" in r else
-                            f"{r['params']} params, acc100 {r['acc100']}, acc300 {r['acc300']}, img_s {r['img_s']}")
+                            f"{r['params']} params, acc100 {r['acc100']}, acc300 {r['acc300']}, img_s {r['img_s']}, per-dataset {r['per100']}")
         for r in rs)
     front = pareto(rs)
     code = "\n\n".join(f"### {r['name']}\n" + (CAND / f"{r['name']}.py").read_text() for r in front
@@ -113,11 +119,14 @@ SEEDS = {
 }
 
 if __name__ == "__main__":
-    if sys.argv[1] == "seed":
+    if sys.argv[1] == "rescore":  # score every existing candidate on the current bench
+        for p in sorted(CAND.glob("*.py")):
+            print(score(p), flush=True)
+    elif sys.argv[1] == "seed":
         for name, src in SEEDS.items():
             p = CAND / f"{name}.py"; p.write_text(src); print(score(p), flush=True)
     elif sys.argv[1] == "loop":
-        start = len(list(CAND.glob("llm_*.py")))
+        start = max([int(p.stem[4:]) for p in CAND.glob("llm_*.py")] + [-1]) + 1
         for i in range(start, start + int(sys.argv[2])):
             p = propose(i)
             print(p.read_text().splitlines()[0][:150], flush=True)

@@ -18,18 +18,51 @@ import sys
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torchvision.datasets import MNIST
+from torchvision import datasets as tvd
 
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
 S, SHIFT = 14, 3
 DATA = "/Users/donny/research/data"
 
 
-def load(train):
-    d = MNIST(DATA, train=train, download=True)
-    x = d.data.float().div(255).unsqueeze(1)
+def _tensor(d):
+    x = torch.as_tensor(d.data).float().div(255)
+    if x.ndim == 4:  # CIFAR: N x 32 x 32 x 3 -> grayscale
+        x = x.mean(-1)
+    y = torch.as_tensor(d.targets)
+    return x.unsqueeze(1), y
+
+
+def load(train, name="mnist"):
+    """Each dataset becomes 10-way, 14x14 grayscale, values in [0, 1]."""
+    if name == "mnist":
+        d = tvd.MNIST(DATA, train=train, download=True)
+    elif name == "fashion":
+        d = tvd.FashionMNIST(DATA, train=train, download=True)
+    elif name == "kmnist":
+        d = tvd.KMNIST(DATA, train=train, download=True)
+    elif name == "letters":  # EMNIST letters a-j only; stored transposed
+        d = tvd.EMNIST(DATA, split="letters", train=train, download=True)
+    elif name == "cifar":
+        d = tvd.CIFAR10(DATA, train=train, download=True)
+    x, y = _tensor(d)
+    if name == "letters":
+        x = x.transpose(2, 3)
+        keep = (y >= 1) & (y <= 10)
+        x, y = x[keep], y[keep] - 1
     x = F.interpolate(x, size=(S, S), mode="area")
-    return x, d.targets
+    return x, y
+
+
+SEARCH_SETS = ["mnist", "fashion", "kmnist", "letters"]  # what the search optimizes
+HELDOUT_SETS = ["cifar"]  # never shown to the search; final generalization check
+_CACHE = {}
+
+
+def data(name):
+    if name not in _CACHE:
+        _CACHE[name] = (load(True, name), load(False, name))
+    return _CACHE[name]
 
 
 def shift(x, g=None):
@@ -43,20 +76,20 @@ def shift(x, g=None):
     return xp[torch.arange(n)[:, None, None], 0, rows, cols].unsqueeze(1)
 
 
-XTR, YTR = load(True)
-XTE, YTE = load(False)
+(XTR, YTR), (XTE, YTE) = data("mnist")  # kept for learn_sharing*.py
 
 
-def episode(n, seed):
+def episode(n, seed, name="mnist"):
+    (XTR, YTR), (XTE, YTE) = data(name)
     g = torch.Generator().manual_seed(seed)
     idx = torch.randperm(len(XTR), generator=g)[:n]
     tidx = torch.randperm(len(XTE), generator=g)[:2000]
     return (XTR[idx], YTR[idx]), (shift(XTE[tidx], g), YTE[tidx])
 
 
-def train_eval(make_model, n, seed, steps=2000, lr=2e-3):
+def train_eval(make_model, n, seed, steps=2000, lr=2e-3, name="mnist"):
     torch.manual_seed(seed)
-    (x, y), (xt, yt) = episode(n, seed)
+    (x, y), (xt, yt) = episode(n, seed, name)
     m = make_model().to(DEV)
     opt = torch.optim.AdamW(m.parameters(), lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps)
@@ -96,9 +129,15 @@ def throughput(make_model, batch=256, steps=30):
     return batch * steps / (time.perf_counter() - t)
 
 
-def score(make_model, n, seeds=(0, 1, 2)):
-    accs = [train_eval(make_model, n, s)[0] for s in seeds]
+def score(make_model, n, seeds=(0, 1, 2), name="mnist"):
+    accs = [train_eval(make_model, n, s, name=name)[0] for s in seeds]
     return sum(accs) / len(accs), min(accs), max(accs)
+
+
+def score_family(make_model, n, names, seeds=(0, 1)):
+    """Mean accuracy over a family of datasets, plus the per-dataset breakdown."""
+    per = {name: round(score(make_model, n, seeds, name)[0], 4) for name in names}
+    return sum(per.values()) / len(per), per
 
 
 if __name__ == "__main__":
