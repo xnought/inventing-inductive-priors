@@ -1,0 +1,22 @@
+SPLIT=True L1=0.0
+structure random  : locality 0.042  shift-equivariance corr 0.002
+structure learned : locality 0.041  shift-equivariance corr 0.006
+structure conv    : locality 1.000  shift-equivariance corr 1.000
+N= 100 dense    : acc 0.898 (min 0.893, max 0.909)
+N= 100 learned U: acc 0.891 (min 0.873, max 0.910)
+N= 100 conv U   : acc 0.878 (min 0.862, max 0.892)
+N= 300 dense    : acc 0.940 (min 0.939, max 0.942)
+N= 300 learned U: acc 0.920 (min 0.915, max 0.927)
+N= 300 conv U   : acc 0.914 (min 0.902, max 0.924)
+SPLIT=True L1=1.0
+structure random  : locality 0.042  shift-equivariance corr 0.002
+structure learned : locality 0.042  shift-equivariance corr 0.008
+structure conv    : locality 1.000  shift-equivariance corr 1.000
+N= 100 dense    : acc 0.898 (min 0.893, max 0.909)
+N= 100 learned U: acc 0.893 (min 0.877, max 0.910)
+N= 100 conv U   : acc 0.878 (min 0.862, max 0.892)
+N= 300 dense    : acc 0.940 (min 0.939, max 0.942)
+N= 300 learned U: acc 0.924 (min 0.919, max 0.933)
+N= 300 conv U   : acc 0.914 (min 0.902, max 0.924)
+
+[exited with code 0]
