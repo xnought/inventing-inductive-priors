@@ -146,9 +146,15 @@ def run(task, name, seed=0):
 
 
 if __name__ == "__main__":
-    print(f"budget {BUDGET}s per run, L={L}, vocab {V}, device {DEV}")
-    for task in TASKS:
-        for name in MODELS:
-            if name == "symmetric" and task != "recall":
-                continue  # its pair symmetry is derived for recall only
-            print(f"{task:9s} {name:9s} {run(task, name)}", flush=True)
+    # usage: r3_attention.py [budget_s] [task model [seed]]   (no task/model = run everything)
+    if len(sys.argv) >= 4:
+        task, name = sys.argv[2], sys.argv[3]
+        seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+        print(f"{task:9s} {name:9s} seed {seed} budget {BUDGET:g}s {DEV} {run(task, name, seed)}", flush=True)
+    else:
+        print(f"budget {BUDGET}s per run, L={L}, vocab {V}, device {DEV}")
+        for task in TASKS:
+            for name in MODELS:
+                if name == "symmetric" and task != "recall":
+                    continue  # its pair symmetry is derived for recall only
+                print(f"{task:9s} {name:9s} {run(task, name)}", flush=True)

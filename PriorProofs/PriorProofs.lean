@@ -1,2 +1,3 @@
 import PriorProofs.Basic
 import PriorProofs.ShiftConv
+import PriorProofs.AffineExpressivity

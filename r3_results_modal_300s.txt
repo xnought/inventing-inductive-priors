@@ -1,0 +1,16 @@
+induction attn      seed 0 budget 300s cuda {'steps': 42610, 'acc_L': 1.0, 'acc_2L': 0.11}
+induction attn      seed 1 budget 300s cuda {'steps': 42070, 'acc_L': 0.089, 'acc_2L': 0.022}
+induction gru       seed 0 budget 300s cuda {'steps': 45190, 'acc_L': 0.103, 'acc_2L': 0.083}
+induction gru       seed 1 budget 300s cuda {'steps': 47690, 'acc_L': 0.111, 'acc_2L': 0.072}
+induction mlp       seed 0 budget 300s cuda {'steps': 150760, 'acc_L': 0.078, 'acc_2L': None}
+induction mlp       seed 1 budget 300s cuda {'steps': 123270, 'acc_L': 0.076, 'acc_2L': None}
+recall    attn      seed 0 budget 300s cuda {'steps': 44750, 'acc_L': 0.149, 'acc_2L': 0.0}
+recall    attn      seed 1 budget 300s cuda {'steps': 44040, 'acc_L': 0.15, 'acc_2L': 0.0}
+recall    gru       seed 0 budget 300s cuda {'steps': 50980, 'acc_L': 0.141, 'acc_2L': 0.107}
+recall    gru       seed 1 budget 300s cuda {'steps': 51640, 'acc_L': 0.149, 'acc_2L': 0.12}
+recall    mlp       seed 0 budget 300s cuda {'steps': 178730, 'acc_L': 0.151, 'acc_2L': None}
+recall    mlp       seed 1 budget 300s cuda {'steps': 173750, 'acc_L': 0.156, 'acc_2L': None}
+recall    symmetric seed 0 budget 300s cuda {'steps': 103850, 'acc_L': 1.0, 'acc_2L': 1.0}
+recall    symmetric seed 1 budget 300s cuda {'steps': 103340, 'acc_L': 1.0, 'acc_2L': 1.0}
+
+[exited with code 0]

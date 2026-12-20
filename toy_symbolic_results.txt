@@ -1,0 +1,26 @@
+1152 programs, 644 valid, 28 distinct priors (equivalence classes)
+
+== full: 1 priors, 24 programs
+   f = b + w*x                x 24 programs  slope w, intercept b  trained loss 7.46e-13..7.46e-13
+== almost: 1 priors, 24 programs
+   f = b*w + b*x              x 24 programs  misses m = 0 with c != 0  (slope b, intercept b*w)  trained loss 2.65e-02..2.69e-02
+== partial: 24 priors, 580 programs
+   f = w*x + w                x 12 programs  slope w, intercept w  trained loss 1.41e+00..1.41e+00
+   f = w*x                    x132 programs  slope w, intercept 0  trained loss 3.19e+00..3.19e+00
+   f = w*x + x                x 18 programs  slope w + 1, intercept 0  trained loss 3.19e+00..3.19e+00
+   f = w*x - x                x  6 programs  slope w - 1, intercept 0  trained loss 3.19e+00..3.19e+00
+   f = b*x + w*x              x 12 programs  slope b + w, intercept 0  trained loss 3.19e+00..3.19e+00
+   f = w**2 + w*x             x 18 programs  slope w, intercept w**2  trained loss 3.30e+00..3.30e+00
+   f = -w**2 + w*x            x  6 programs  slope w, intercept -w**2  trained loss 3.31e+00..3.31e+00
+   f = w - x                  x 44 programs  slope -1, intercept w  trained loss 3.46e+00..3.46e+00
+   f = b - w - x              x 16 programs  slope -1, intercept b - w  trained loss 3.46e+00..3.46e+00
+   f = 2*w - x                x  6 programs  slope -1, intercept 2*w  trained loss 3.46e+00..3.46e+00
+   f = -w                     x 16 programs  slope 0, intercept -w  trained loss 3.47e+00..3.47e+00
+   f = w*x**2                 x 12 programs  needs x^2 term = 0  trained loss 4.88e+00..4.88e+00
+   ... 12 more
+== none: 2 priors, 16 programs
+   f = w*x + x**2             x 12 programs  needs x^2 term = 0  trained loss 6.63e+00..6.63e+00
+   f = w*x - x**2             x  4 programs  needs x^2 term = 0  trained loss 7.92e+00..7.92e+00
+
+worst trained loss among FULL priors: 7.46e-13
+best trained loss among all other priors: 2.65e-02
