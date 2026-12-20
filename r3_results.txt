@@ -1,0 +1,8 @@
+budget 30.0s per run, L=16, vocab 64, device mps
+recall    mlp       {'steps': 25410, 'acc_L': 0.157, 'acc_2L': None}
+recall    gru       {'steps': 3490, 'acc_L': 0.146, 'acc_2L': 0.093}
+recall    attn      {'steps': 3130, 'acc_L': 0.142, 'acc_2L': 0.057}
+recall    symmetric {'steps': 15560, 'acc_L': 1.0, 'acc_2L': 1.0}
+induction mlp       {'steps': 15200, 'acc_L': 0.087, 'acc_2L': None}
+induction gru       {'steps': 3080, 'acc_L': 0.082, 'acc_2L': 0.054}
+induction attn      {'steps': 2680, 'acc_L': 0.082, 'acc_2L': 0.024}

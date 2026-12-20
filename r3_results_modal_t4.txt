@@ -1,0 +1,8 @@
+induction mlp       {'steps': 15220, 'acc_L': 0.089, 'acc_2L': None}
+induction gru       {'steps': 4850, 'acc_L': 0.09, 'acc_2L': 0.06}
+induction attn      {'steps': 4250, 'acc_L': 0.082, 'acc_2L': 0.02}
+
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/axiombio/main/ap-XF2Lx1j4GbXBLgwjp1o3AL
+

@@ -24,7 +24,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-DEV = "mps" if torch.backends.mps.is_available() else "cpu"
+DEV = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 V, D, L, BUDGET, BATCH = 64, 64, 16, float(sys.argv[1]) if len(sys.argv) > 1 else 30.0, 256
 
 
@@ -118,6 +118,8 @@ MODELS = {"mlp": MLP, "gru": GRU, "attn": Attn, "symmetric": Symmetric}
 def sync():
     if DEV == "mps":
         torch.mps.synchronize()
+    elif DEV == "cuda":
+        torch.cuda.synchronize()
 
 
 def run(task, name, seed=0):

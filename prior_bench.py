@@ -20,7 +20,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torchvision import datasets as tvd
 
-DEV = "mps" if torch.backends.mps.is_available() else "cpu"
+DEV = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 S, SHIFT = 14, 3
 DATA = "/Users/donny/research/data"
 
@@ -108,6 +108,8 @@ def train_eval(make_model, n, seed, steps=2000, lr=2e-3, name="mnist"):
 def _sync():
     if DEV == "mps":
         torch.mps.synchronize()
+    elif DEV == "cuda":
+        torch.cuda.synchronize()
 
 
 def flops_per_step(make_model, batch):

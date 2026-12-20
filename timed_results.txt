@@ -1,0 +1,7 @@
+mlp.py: acc100@15s 0.615 heldout 0.190 steps 26349 achieved 274.0 GFLOP/s {'mnist': 0.755, 'fashion': 0.6353, 'kmnist': 0.4715, 'letters': 0.6}
+cnn.py: acc100@15s 0.683 heldout 0.223 steps 6274 achieved 818.0 GFLOP/s {'mnist': 0.8445, 'fashion': 0.6715, 'kmnist': 0.5285, 'letters': 0.6883}
+llm_000.py: acc100@15s 0.683 heldout 0.222 steps 3092 achieved 160.0 GFLOP/s {'mnist': 0.855, 'fashion': 0.6637, 'kmnist': 0.5243, 'letters': 0.6898}
+llm_002.py: acc100@15s 0.681 heldout 0.220 steps 8474 achieved 408.7 GFLOP/s {'mnist': 0.8467, 'fashion': 0.6752, 'kmnist': 0.5187, 'letters': 0.685}
+llm_007.py: acc100@15s 0.740 heldout 0.210 steps 8959 achieved 245.4 GFLOP/s {'mnist': 0.9277, 'fashion': 0.6723, 'kmnist': 0.584, 'letters': 0.7757}
+
+[exited with code 0]
