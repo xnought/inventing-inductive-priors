@@ -1,0 +1,23 @@
+644 of 1152 programs valid
+
+Top 15 by mean loss over 16 random lines (held-out loss in brackets):
+  7.46e-13  [7.38e-13]  op1=b*x    op2=op1+w
+  7.46e-13  [7.38e-13]  op1=b*x    op2=op1-w
+  7.46e-13  [7.38e-13]  op1=b*x    op2=w+op1
+  7.46e-13  [7.38e-13]  op1=b*x    op2=w-op1
+  7.46e-13  [7.38e-13]  op1=w*x    op2=b+op1
+  7.46e-13  [7.38e-13]  op1=w*x    op2=b-op1
+  7.46e-13  [7.38e-13]  op1=w*x    op2=op1+b
+  7.46e-13  [7.38e-13]  op1=w*x    op2=op1-b
+  7.46e-13  [7.38e-13]  op1=x*b    op2=op1+w
+  7.46e-13  [7.38e-13]  op1=x*b    op2=op1-w
+  7.46e-13  [7.38e-13]  op1=x*b    op2=w+op1
+  7.46e-13  [7.38e-13]  op1=x*b    op2=w-op1
+  7.46e-13  [7.38e-13]  op1=x*w    op2=b+op1
+  7.46e-13  [7.38e-13]  op1=x*w    op2=b-op1
+  7.46e-13  [7.38e-13]  op1=x*w    op2=op1+b
+
+24 programs reach loss < 1e-4: [('b*x', 'op1+w'), ('b*x', 'op1-w'), ('b*x', 'w+op1'), ('b*x', 'w-op1'), ('w*x', 'b+op1'), ('w*x', 'b-op1'), ('w*x', 'op1+b'), ('w*x', 'op1-b'), ('x*b', 'op1+w'), ('x*b', 'op1-w'), ('x*b', 'w+op1'), ('x*b', 'w-op1'), ('x*w', 'b+op1'), ('x*w', 'b-op1'), ('x*w', 'op1+b'), ('x*w', 'op1-b'), ('x@b', 'op1+w'), ('x@b', 'op1-w'), ('x@b', 'w+op1'), ('x@b', 'w-op1'), ('x@w', 'b+op1'), ('x@w', 'b-op1'), ('x@w', 'op1+b'), ('x@w', 'op1-b')]
+check ('x@w', 'w+op1') 1.41
+check ('x+w', 'x+op1') 12.6
+check ('x@w', 'op1+b') 7.46e-13
