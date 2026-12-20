@@ -67,13 +67,14 @@ def data(name):
 
 def shift(x, g=None):
     """Random circular-free shift: pad then crop at a random offset per image."""
-    n = x.shape[0]
+    n, dev = x.shape[0], x.device
     xp = F.pad(x, (SHIFT,) * 4)
-    i = torch.randint(0, 2 * SHIFT + 1, (n,), generator=g)
-    j = torch.randint(0, 2 * SHIFT + 1, (n,), generator=g)
-    rows = (i[:, None] + torch.arange(S))[:, :, None]
-    cols = (j[:, None] + torch.arange(S))[:, None, :]
-    return xp[torch.arange(n)[:, None, None], 0, rows, cols].unsqueeze(1)
+    i = torch.randint(0, 2 * SHIFT + 1, (n,), generator=g).to(dev)
+    j = torch.randint(0, 2 * SHIFT + 1, (n,), generator=g).to(dev)
+    ar = torch.arange(S, device=dev)
+    rows = (i[:, None] + ar)[:, :, None]
+    cols = (j[:, None] + ar)[:, None, :]
+    return xp[torch.arange(n, device=dev)[:, None, None], 0, rows, cols].unsqueeze(1)
 
 
 (XTR, YTR), (XTE, YTE) = data("mnist")  # kept for learn_sharing*.py
@@ -102,6 +103,54 @@ def train_eval(make_model, n, seed, steps=2000, lr=2e-3, name="mnist"):
     with torch.no_grad():
         acc = (m(xt.to(DEV)).argmax(1).cpu() == yt).float().mean().item()
     return acc, sum(p.numel() for p in m.parameters())
+
+
+def _sync():
+    if DEV == "mps":
+        torch.mps.synchronize()
+
+
+def flops_per_step(make_model, batch):
+    from torch.utils.flop_counter import FlopCounterMode
+    m = make_model()
+    xb, yb = torch.randn(batch, 1, S, S), torch.randint(0, 10, (batch,))
+    with FlopCounterMode(display=False) as fc:
+        F.cross_entropy(m(xb), yb).backward()
+    return fc.get_total_flops()
+
+
+def train_eval_timed(make_model, n, seed, budget_s=15.0, batch=256, lr=2e-3, name="mnist"):
+    """Hardware-aware: train for a fixed WALL-CLOCK budget, so faster models get more steps."""
+    import math, time
+    torch.manual_seed(seed)
+    (x, y), (xt, yt) = episode(n, seed, name)
+    x, y = x.to(DEV), y.to(DEV)
+    m = make_model().to(DEV)
+    opt = torch.optim.AdamW(m.parameters(), lr, weight_decay=1e-4)
+    _sync(); t0 = time.perf_counter(); steps, frac = 0, 0.0
+    while frac < 1.0:
+        # warmup 5%, then cosine decay, driven by elapsed time instead of step count
+        opt.param_groups[0]["lr"] = lr * (frac / 0.05 if frac < 0.05 else 0.5 * (1 + math.cos(math.pi * (frac - 0.05) / 0.95)))
+        b = torch.randint(0, n, (batch,), device=DEV)
+        loss = F.cross_entropy(m(shift(x[b])), y[b])
+        opt.zero_grad(); loss.backward(); opt.step(); steps += 1
+        if steps % 10 == 0:
+            _sync(); frac = (time.perf_counter() - t0) / budget_s
+    m.eval()
+    with torch.no_grad():
+        acc = (m(xt.to(DEV)).argmax(1).cpu() == yt).float().mean().item()
+    return acc, steps
+
+
+def score_family_timed(make_model, n, names, seeds=(0, 1), budget_s=15.0, batch=256):
+    per, steps = {}, []
+    for name in names:
+        r = [train_eval_timed(make_model, n, s, budget_s, batch, name=name) for s in seeds]
+        per[name] = round(sum(a for a, _ in r) / len(r), 4)
+        steps += [st for _, st in r]
+    mean_steps = sum(steps) / len(steps)
+    gflops = flops_per_step(make_model, batch) * mean_steps / budget_s / 1e9
+    return sum(per.values()) / len(per), per, round(mean_steps), round(gflops, 1)
 
 
 def mlp():
@@ -141,6 +190,14 @@ def score_family(make_model, n, names, seeds=(0, 1)):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["timed"]:  # uv run prior_bench.py timed cand1.py cand2.py ...
+        import importlib.util
+        for path in sys.argv[2:]:
+            spec = importlib.util.spec_from_file_location("c", path); mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mean, per, steps, gf = score_family_timed(mod.make_model, 100, SEARCH_SETS)
+            held = score_family_timed(mod.make_model, 100, HELDOUT_SETS)[0]
+            print(f"{path}: acc100@15s {mean:.3f} heldout {held:.3f} steps {steps} achieved {gf} GFLOP/s {per}", flush=True)
     if sys.argv[1:] == ["baselines"]:
         for n in (100, 300, 1000):
             for name, f in (("mlp", mlp), ("cnn", cnn)):

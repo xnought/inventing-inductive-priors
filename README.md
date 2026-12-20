@@ -167,3 +167,7 @@ Main result finding:
 Next steps:
 
 Move to the general regression case: given a dataset, fit a curve to it. Structure by multiple blocks of the same computation (the inductive prior) that we are trying to search for.
+
+## Shared notes
+
+See [SHARED_NOTES.md](./SHARED_NOTES.md) (copy of `~/research/SHARED_NOTES.md`, shared with the brain learning-rule suite).
