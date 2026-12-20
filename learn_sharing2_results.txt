@@ -1,0 +1,42 @@
+LAM=0.0  zero fraction of U: 0.000
+structure random  : locality 0.107  shift-equivariance corr 0.006
+structure learned : locality 0.107  shift-equivariance corr 0.003
+structure conv    : locality 1.000  shift-equivariance corr 1.000
+N= 100 dense    : acc 0.909 (min 0.896, max 0.926)
+N= 100 learned U: acc 0.823 (min 0.802, max 0.845)
+N= 100 conv U   : acc 0.887 (min 0.873, max 0.895)
+N= 300 dense    : acc 0.945 (min 0.942, max 0.947)
+N= 300 learned U: acc 0.848 (min 0.825, max 0.864)
+N= 300 conv U   : acc 0.935 (min 0.932, max 0.939)
+LAM=3.0  zero fraction of U: 1.000
+structure random  : locality 0.107  shift-equivariance corr 0.006
+structure learned : locality nan  shift-equivariance corr nan
+structure conv    : locality 1.000  shift-equivariance corr 1.000
+N= 100 dense    : acc 0.909 (min 0.896, max 0.926)
+N= 100 learned U: acc 0.193 (min 0.188, max 0.198)
+N= 100 conv U   : acc 0.887 (min 0.873, max 0.895)
+N= 300 dense    : acc 0.945 (min 0.942, max 0.947)
+N= 300 learned U: acc 0.195 (min 0.191, max 0.200)
+N= 300 conv U   : acc 0.935 (min 0.932, max 0.939)
+LAM=10.0  zero fraction of U: 1.000
+structure random  : locality 0.107  shift-equivariance corr 0.006
+structure learned : locality nan  shift-equivariance corr nan
+structure conv    : locality 1.000  shift-equivariance corr 1.000
+N= 100 dense    : acc 0.909 (min 0.896, max 0.926)
+N= 100 learned U: acc 0.193 (min 0.188, max 0.198)
+N= 100 conv U   : acc 0.887 (min 0.873, max 0.895)
+N= 300 dense    : acc 0.945 (min 0.942, max 0.947)
+N= 300 learned U: acc 0.195 (min 0.191, max 0.200)
+N= 300 conv U   : acc 0.935 (min 0.932, max 0.939)
+LAM=30.0  zero fraction of U: 1.000
+structure random  : locality 0.107  shift-equivariance corr 0.006
+structure learned : locality nan  shift-equivariance corr nan
+structure conv    : locality 1.000  shift-equivariance corr 1.000
+N= 100 dense    : acc 0.909 (min 0.896, max 0.926)
+N= 100 learned U: acc 0.193 (min 0.188, max 0.198)
+N= 100 conv U   : acc 0.887 (min 0.873, max 0.895)
+N= 300 dense    : acc 0.945 (min 0.942, max 0.947)
+N= 300 learned U: acc 0.195 (min 0.191, max 0.200)
+N= 300 conv U   : acc 0.935 (min 0.932, max 0.939)
+
+[exited with code 0]
