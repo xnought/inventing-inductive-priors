@@ -1,11 +1,11 @@
 {
- "filters/H1": 0.0,
+ "filters/H1": 0.8,
  "filters/H2": 0.0,
- "filters/H3": 0.75,
- "filters/H4": 0.5,
+ "filters/H3": 0.0,
+ "filters/H4": 0.75,
  "filters/H5": 0.75,
- "recall/H1": 0.0,
+ "recall/H1": 0.65,
  "recall/H2": 0.0,
  "curves/H1": 0.15,
- "curves/H2": 0.0
+ "curves/H2": 0.15
 }

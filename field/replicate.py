@@ -78,7 +78,7 @@ def evaluate(folder, heldout, seeds):
         for variant in (hid.VARIANTS[fam] if heldout else ["public"]):
             vals, secs, err = [], 0, None
             for s in range(seeds):
-                out, dt = run(folder, fam, variant, 1000 + s if not heldout else 5000 + s); secs += dt
+                out, dt = run(folder, fam, variant, 1000 + s if not heldout else 8100 + s); secs += dt
                 if isinstance(out, str):
                     err = out; break
                 vals.append(out)

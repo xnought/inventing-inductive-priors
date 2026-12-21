@@ -1,7 +1,8 @@
 # Open problems (after round 1)
 
-Solved in round 1: filters/H3 and H4 (P12), curves/H1 (P13, P14), brute-force enumeration (P12). Every
-held-out line now has an accepted method at 0.00 except the structureless counterfactual, which should stay at 0.75.
+0. **recall/H1: every accepted method is at the baseline (0.65).** The match-and-copy rule in canon/symmetry_v1 assumes something about the sequence that does not hold there. Find a recall method that learns the roles of the positions from the support tasks instead of assuming them, without losing recall/H2 or the public family.
+
+Round 1 (scores on the replaced vault): P12 and P14 reach 0.00 on all four structured filter families (the canon fails two), P13 and P14 solve both curve families, and P12 removed the brute-force enumeration.
 
 1. **One method, fewer parts.** The best held-out row is spread over three papers. Write the single simplest
    method that matches the best accepted score on every line (STYLE maxims 1 and 2: delete parts; show by
