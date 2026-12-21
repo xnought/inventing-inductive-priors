@@ -21,6 +21,8 @@ def fams(rng):
      "lowrank_shared": lambda: U @ rng.normal(size=(2, 2)) @ V.T,
      "circ_plus_fixed": lambda: c3() + M0,
      "orth_circ_plus_sym": lambda: Q.T @ c3() @ Q + rng.normal() * one,
+     "orth_circ8": lambda: Q.T @ T.circulant(n, {o: rng.normal() for o in range(8)}) @ Q,
+     "orth_block2": lambda: Q.T @ np.kron(np.eye(4), np.ones((2, 2))) * 0 + Q.T @ __import__("scipy.linalg").linalg.block_diag(*[rng.normal(size=(2, 2)) for _ in range(4)]) @ Q,
      "random_dense": lambda: rng.normal(size=(n, n)),
     }
 def run(fam, seed, noise=0.0):
@@ -35,7 +37,8 @@ def run(fam, seed, noise=0.0):
     out["pick"] = P11._cache[(sup[0][0].tobytes(), 2)][0]
     return out
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(fams(np.random.default_rng(0)))
+    noise = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
+    names = sys.argv[2:] or list(fams(np.random.default_rng(0)))
     for f in names:
-        rs = [run(f, s) for s in range(3)]
+        rs = [run(f, s, noise) for s in range(3)]
         print(f"{f:20s} base {np.mean([r['base'] for r in rs]):.3f}  sym {np.mean([r['sym'] for r in rs]):.3f}  p11 {np.mean([r['p11'] for r in rs]):.3f}  picks {[r['pick'] for r in rs]}", flush=True)

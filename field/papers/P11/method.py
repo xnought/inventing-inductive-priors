@@ -15,24 +15,32 @@ sym = importlib.util.module_from_spec(_s); _s.loader.exec_module(sym)
 _cache = {}
 
 
-def _null(M, rel=1e-7):
+def _null(M, gap=8.0, small=0.2):
+    """Approximate null space of M. Cut the singular spectrum at the deepest point (largest null
+    dimension) where consecutive singular values drop by more than `gap` and the part below is
+    small relative to the top; exact zeros are found the same way (noise-free support)."""
     _, s, Vt = np.linalg.svd(M, full_matrices=True)
-    s = np.r_[s, np.zeros(Vt.shape[0] - len(s))]
-    return Vt[s <= rel * max(s[0], 1e-300)]
-
+    s = np.r_[s, np.zeros(Vt.shape[0] - len(s))]; top = s[0]
+    if top <= 1e-300:
+        return Vt
+    sf = np.maximum(s, 1e-13 * top)
+    for i in range(len(s) - 1):  # i = index of last kept (non-null) singular value; scan from top
+        if sf[i] / sf[i + 1] > gap and sf[i + 1] < small * top:
+            return Vt[i + 1:]
+    return Vt[:0]
 
 def _comm_rows(T):  # rows r with r . vec(G) = vec(G T - T G), row-major vec
     n = T.shape[0]; I = np.eye(n)
     return np.kron(I, T.T) - np.kron(T, I)
 
 
-def bicommutant(maps, rel=1e-7):
+def bicommutant(maps):
     n = maps[0].shape[0]
     sc = [T / (np.linalg.norm(T) + 1e-300) for T in maps]
-    C = _null(np.concatenate([_comm_rows(T) for T in sc]), rel)  # commutant basis
+    C = _null(np.concatenate([_comm_rows(T) for T in sc]))  # commutant basis
     if len(C) == 0:
         return np.eye(n * n).reshape(-1, n, n)
-    return _null(np.concatenate([_comm_rows(G.reshape(n, n)) for G in C]), rel).reshape(-1, n, n)
+    return _null(np.concatenate([_comm_rows(G.reshape(n, n)) for G in C])).reshape(-1, n, n)
 
 
 def span(maps, rel=1e-6):
@@ -117,7 +125,9 @@ def select(support, n_train, reps=4, seed=0):
                     e = 2.0
                 errs.setdefault(name, []).append(e)
     score = {k: float(np.mean(v)) for k, v in errs.items()}
-    best = min(score, key=lambda k: (score[k], k != "dense"))  # ties go to dense: no gain, no prior
+    best = min(score, key=lambda k: score[k])
+    if score[best] > 0.8 * score["dense"]:  # a prior must earn its place on held-out support tasks
+        best = "dense"
     return best, score, build(maps)
 
 
