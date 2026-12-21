@@ -1,0 +1,24 @@
+184612 syntactic trees with <= 5 ops -> 6448 after simplification (2591 polynomials ruled out by lens E, 3857 to score)
+control, best of 12 smallest polynomials: test MSE 0.114  (w1 * (w2 + x))
+
+top candidates after full fit (test MSE on search family; ops; held-out family MSE):
+  0.00000  ops 5  heldout 0.00000   (w1 * (w2 + relu((w3 * (w4 + x)))))
+  0.00000  ops 5  heldout 0.00000   (w1 + (w2 * relu((w3 * (w4 + x)))))
+  0.00000  ops 5  heldout 0.00000   (w1 * (w2 + relu((w3 + (w4 * x)))))
+  0.00000  ops 5  heldout 0.00001   (w1 + (w2 * relu((w3 + (w4 * x)))))
+  0.01094  ops 5  heldout 0.01750   (w1 + (x * (w2 + relu((w3 * x)))))
+  0.01181  ops 5  heldout 0.01933   (w1 + ((w2 + x) * relu((w3 * x))))
+  0.01211  ops 5  heldout 0.01363   (w1 + ((w2 * x) + (w3 * relu(x))))
+  0.01211  ops 5  heldout 0.01363   ((w1 * relu(x)) + (w2 + (w3 * x)))
+  0.01211  ops 5  heldout 0.01363   ((w1 * x) + (w2 + (w3 * relu(x))))
+  0.01211  ops 5  heldout 0.01364   (w1 * ((w2 + (w3 * x)) + relu(x)))
+  0.01211  ops 5  heldout 0.01363   (w1 + (w2 * ((w3 * x) + relu(x))))
+  0.01211  ops 5  heldout 0.01364   (w1 * ((w2 * x) + (w3 + relu(x))))
+
+smallest programs that solve the family (MSE < 1e-3), 5 ops:
+   (w1 * (w2 + relu((w3 * (w4 + x)))))
+   (w1 + (w2 * relu((w3 * (w4 + x)))))
+   (w1 * (w2 + relu((w3 + (w4 * x)))))
+   (w1 + (w2 * relu((w3 + (w4 * x)))))
+
+total 50s
