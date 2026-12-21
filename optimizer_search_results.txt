@@ -1,0 +1,30 @@
+117 update rules, 300 steps; numbers are log10(final/initial loss), lower is better
+rank  mean   A-rot  B-scal C-noise | held D-rosen E-net | lrs-ok(A,B,C) | rule
+   1 -14.03   -5.85 -32.11  -4.14 |     -1.92  -1.93   |   2,2,2     | m/sqrt(v) b1=0.5 b2=0.99  <- Adam, no correction
+   2 -13.90   -5.04 -32.11  -4.54 |     -1.87  -2.08   |   2,5,2     | m/sqrt(v) b1=0.5 b2=0.999  <- Adam, no correction
+   3 -13.82   -6.44 -32.11  -2.90 |     -1.77  -1.66   |   2,3,3     | m/sqrt(v) b1=0.5 b2=0.999 corrected  <- Adam
+   4 -13.61   -5.39 -32.11  -3.33 |     -1.65  -2.05   |   2,2,3     | m/sqrt(v) b1=0.5 b2=0.99 corrected  <- Adam
+   5 -13.21   -3.90 -32.11  -3.60 |     -1.25  -1.55   |   3,5,3     | g/sqrt(v) b2=0.999  <- RMSprop
+   6 -13.10   -3.85 -31.72  -3.73 |     -1.12  -1.12   |   2,1,2     | sign(m)/1 b1=0.9 corrected  
+   7 -13.02   -3.85 -31.72  -3.51 |     -1.12  -1.12   |   2,1,2     | sign(m)/1 b1=0.9  
+   8 -12.93   -3.46 -32.11  -3.22 |     -0.39  -1.50   |   2,2,2     | g/sqrt(v) b2=0.99  <- RMSprop
+   9 -12.89   -3.42 -31.72  -3.53 |     -0.74  -1.34   |   2,1,2     | sign(m)/1 b1=0.5  
+  10 -12.87   -3.42 -31.72  -3.49 |     -0.74  -1.34   |   2,1,2     | sign(m)/1 b1=0.5 corrected  
+  11 -12.73   -2.95 -32.11  -3.13 |     -0.35  -1.39   |   3,2,1     | g/sqrt(v) b2=0.99 corrected  <- RMSprop
+  12 -12.57   -2.79 -32.11  -2.80 |     -0.34  -1.39   |   3,1,3     | g/sqrt(v) b2=0.999 corrected  <- RMSprop
+...
+   1 -14.03   -5.85 -32.11  -4.14 |     -1.92  -1.93   |   2,2,2     | m/sqrt(v) b1=0.5 b2=0.99  <- Adam, no correction
+   3 -13.82   -6.44 -32.11  -2.90 |     -1.77  -1.66   |   2,3,3     | m/sqrt(v) b1=0.5 b2=0.999 corrected  <- Adam
+   5 -13.21   -3.90 -32.11  -3.60 |     -1.25  -1.55   |   3,5,3     | g/sqrt(v) b2=0.999  <- RMSprop
+  13 -12.50   -2.50 -32.11  -2.88 |     -0.19  -1.24   |   3,2,2     | sign(g)/1  <- signSGD
+  18  -7.63  -13.49  -5.05  -4.36 |     -2.40  -0.70   |   1,2,3     | m/1 b1=0.9  <- momentum
+  28  -3.65   -2.50  -5.58  -2.88 |     -0.19  -1.26   |   3,1,2     | g/|g|  <- signSGD (as g/|g|)
+  32  -3.01   -3.07  -2.90  -3.06 |     -0.09  -0.64   |   2,2,2     | g/1  <- SGD
+
+best mean score by structure (numerator / denominator):
+  den 1        {'g': np.float64(-3.01), 'm': np.float64(-7.63), 'sign(g)': np.float64(-12.5), 'sign(m)': np.float64(-13.1)}
+  den sqrt(v)  {'g': np.float64(-13.21), 'm': np.float64(-14.03), 'sign(g)': np.float64(-1.85), 'sign(m)': np.float64(-2.24)}
+  den v        {'g': np.float64(-2.25), 'm': np.float64(-3.46), 'sign(g)': np.float64(-0.01), 'sign(m)': np.float64(-0.01)}
+  den |g|      {'g': np.float64(-3.65), 'm': np.float64(-1.98), 'sign(g)': nan, 'sign(m)': nan}
+
+held-out check: rank correlation between search-family score and held-out mean over all rules: 0.57
