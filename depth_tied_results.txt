@@ -1,0 +1,14 @@
+unit width 2 (7 parameters), applied k times with shared weights:
+   tent^1: best MSE 7.8e-15, 19% of 64 restarts solve it
+   tent^2: best MSE 4.4e-08, 2% of 64 restarts solve it
+   tent^3: best MSE 7.0e-02, 0% of 64 restarts solve it
+   tent^4: best MSE 7.6e-02, 0% of 64 restarts solve it
+   tent^5: best MSE 8.4e-02, 0% of 64 restarts solve it
+   trained jointly on tent^1..3, same weights evaluated on deeper targets: {'tent^1': '3.8e-09', 'tent^2': '1.5e-08', 'tent^3': '5.7e-08', 'tent^4': '2.3e-07', 'tent^5': '9.1e-07', 'tent^6': '3.6e-06'}
+unit width 3 (10 parameters), applied k times with shared weights:
+   tent^1: best MSE 1.7e-14, 50% of 64 restarts solve it
+   tent^2: best MSE 2.2e-10, 6% of 64 restarts solve it
+   tent^3: best MSE 5.2e-02, 0% of 64 restarts solve it
+   tent^4: best MSE 7.9e-02, 0% of 64 restarts solve it
+   tent^5: best MSE 8.4e-02, 0% of 64 restarts solve it
+   trained jointly on tent^1..3, same weights evaluated on deeper targets: {'tent^1': '6.2e-15', 'tent^2': '2.8e-14', 'tent^3': '1.1e-13', 'tent^4': '4.4e-13', 'tent^5': '1.7e-12', 'tent^6': '6.7e-12'}
