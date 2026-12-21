@@ -1,0 +1,26 @@
+{
+ "filters/public": {
+  "mean": 0.0,
+  "seeds": [
+   0.0,
+   0.0
+  ],
+  "seconds": 0.0
+ },
+ "recall/public": {
+  "mean": 0.0,
+  "seeds": [
+   0.0,
+   0.0
+  ],
+  "seconds": 0.0
+ },
+ "curves/public": {
+  "mean": 0.0025,
+  "seeds": [
+   0.0,
+   0.005
+  ],
+  "seconds": 0.2
+ }
+}

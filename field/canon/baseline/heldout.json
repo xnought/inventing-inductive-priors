@@ -1,0 +1,74 @@
+{
+ "filters/wide": {
+  "mean": 0.7489,
+  "seeds": [
+   0.7424,
+   0.7555
+  ],
+  "seconds": 0.0
+ },
+ "filters/sets": {
+  "mean": 0.6759,
+  "seeds": [
+   0.7275,
+   0.6244
+  ],
+  "seconds": 0.0
+ },
+ "filters/causal": {
+  "mean": 0.7608,
+  "seeds": [
+   0.7756,
+   0.7459
+  ],
+  "seconds": 0.0
+ },
+ "filters/blocks": {
+  "mean": 0.7489,
+  "seeds": [
+   0.7613,
+   0.7366
+  ],
+  "seconds": 0.0
+ },
+ "filters/dense_counterfactual": {
+  "mean": 0.7516,
+  "seeds": [
+   0.741,
+   0.7623
+  ],
+  "seconds": 0.0
+ },
+ "recall/longer": {
+  "mean": 0.69,
+  "seeds": [
+   0.6961,
+   0.6839
+  ],
+  "seconds": 0.0
+ },
+ "recall/swapped": {
+  "mean": 0.6667,
+  "seeds": [
+   0.6683,
+   0.665
+  ],
+  "seconds": 0.0
+ },
+ "curves/two_kinks": {
+  "mean": 0.2958,
+  "seeds": [
+   0.2334,
+   0.3583
+  ],
+  "seconds": 0.0
+ },
+ "curves/steep": {
+  "mean": 0.2834,
+  "seeds": [
+   0.236,
+   0.3308
+  ],
+  "seconds": 0.0
+ }
+}
