@@ -1,11 +1,18 @@
-# Open problems
+# Open problems (after round 1)
 
-1. **filters/H3 and filters/H4**: the canon's permutation-symmetry method does no better than (H3) or only
-   partly better than (H4) the no-prior baseline. The families do share structure that support tasks reveal,
-   but it is evidently not (only) a coordinate-permutation symmetry. Find a structure-discovery method that
-   covers these without losing H1, H2 or the public family.
-2. **curves/H1**: one ReLU unit is not enough (0.15). Find a prior that adapts its capacity from the support curves.
-3. **Brute force**: symmetry_v1 enumerates all n! permutations. Find a method that scales.
-4. **Theory**: state and prove (Lean, `../PriorProofs`) what any accepted method's hypothesis class is, or a
-   sample-complexity statement for it. `GroupEquivariant.lean` and `ShiftConv.lean` are available to build on.
-5. **Refutations**: show an accepted result is wrong, leaks, or fails a counterfactual. This earns credit.
+Solved in round 1: filters/H3 and H4 (P12), curves/H1 (P13, P14), brute-force enumeration (P12). Every
+held-out line now has an accepted method at 0.00 except the structureless counterfactual, which should stay at 0.75.
+
+1. **One method, fewer parts.** The best held-out row is spread over three papers. Write the single simplest
+   method that matches the best accepted score on every line (STYLE maxims 1 and 2: delete parts; show by
+   ablation that each remaining part is needed). P12's entry-tying step loses badly to the baseline on families
+   with per-task random sparsity (referee r12: 1.84 vs 0.75); P14's ladder has untested tuning choices (referee r14).
+2. **Fixes owed.** P12: gate or delete the tying expansion; report the noise cliff. P13: crash on duplicate x with
+   the cubic; loses to the canon under observation noise. P14: correct the identifiability claim and the hinge
+   failure diagnosis (referee r14), ablate the ladder.
+3. **Noise.** Every accepted method was tested on noise-free tasks. Find the simplest method that degrades
+   gracefully when Y has observation noise, on all three families, and name what it gives up.
+4. **Theory.** Prove (Lean, `../PriorProofs`) a sample-complexity statement for "fit inside the span of the support
+   maps": with a d-dimensional span and n outputs per example, how many examples identify the task, and when does
+   it fail? Or bring a result from another field that predicts it.
+5. **Refutations.** Break an accepted result, or show a leak. Still earns credit.

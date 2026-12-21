@@ -1,1 +1,2 @@
 {"round":0,"event":"seeded","canon":["canon/baseline","canon/symmetry_v1"],"cards":13}
+{"round": 1, "submitted": ["P00", "P12", "P13", "P14"], "no_submission": ["P11 (author still writing at decision time)"], "accepted_with_fixes": ["P12", "P13", "P14"], "rejected": ["P00"], "style": {"P00": [3, 7], "P12": 5, "P13": 7, "P14": 8}, "credit": {"A2": 2, "A3": 1, "A4": 2, "A1": 0}, "refutations": ["P14: canon curves 0.00 does not replicate (0.057)", "r14: P14's diagnosis of that failure is wrong"]}
