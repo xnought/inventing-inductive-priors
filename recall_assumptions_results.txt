@@ -1,0 +1,44 @@
+key-value recall: 8 keys, 8 values, 4 pairs; chance = 0.125
+deg pair keyrel valrel | params |  test acc at N=30   N=100   N=300  | acc at 2L (N=300)
+ 1    0     0      0    |   1096 |      0.203        0.256   0.371  |  0.251
+ 1    0     0      1    |     89 |      0.356        0.418   0.404  |  0.261
+ 1    0     1      0    |    592 |      0.182        0.356   0.403  |  0.251
+ 1    0     1      1    |     26 |      0.356        0.418   0.404  |  0.261
+ 1    1     0      0    |    200 |      0.277        0.368   0.411  |  0.331
+ 1    1     0      1    |     19 |      0.402        0.402   0.402  |  0.332
+ 1    1     1      0    |     88 |      0.265        0.421   0.414  |  0.321
+ 1    1     1      1    |      5 |      0.402        0.402   0.402  |  0.332
+ 2    0     0      0    |  13384 |      0.222        0.271   0.305  |  0.224
+ 2    0     0      1    |    857 |      0.398        0.385   0.391  |  0.288
+ 2    0     1      0    |   1744 |      0.196        0.359   0.407  |  0.261
+ 2    0     1      1    |     74 |      0.356        0.418   0.404  |  0.261
+ 2    1     0      0    |   1736 |      0.282        0.255   0.305  |  0.266
+ 2    1     0      1    |    115 |      0.376        0.410   0.411  |  0.330
+ 2    1     1      0    |    232 |      0.265        0.421   0.414  |  0.321
+ 2    1     1      1    |     11 |      0.402        0.402   0.402  |  0.332
+ 3    0     0      0    |  46152 |      0.223        0.314   0.431  |  0.284
+ 3    0     0      1    |   1881 |      0.604        0.991   1.000  |  0.538
+ 3    0     1      0    |   2768 |      0.377        0.960   1.000  |  0.551
+ 3    0     1      1    |    106 |      1.000        1.000   1.000  |  0.557
+ 3    1     0      0    |   5832 |      0.308        0.452   0.907  |  0.852
+ 3    1     0      1    |    243 |      1.000        1.000   1.000  |  1.000
+ 3    1     1      0    |    360 |      1.000        1.000   1.000  |  1.000
+ 3    1     1      1    |     15 |      1.000        1.000   1.000  |  1.000
+
+best at N=30: degree 3, pair symmetry 1, key relabel 1, value relabel 1: 15 parameters
+its parameters (what the compiled model computes):
+   +0.290  feature qkv key pattern (0, 0) value pattern (answer first) (0, 0)
+   -0.281  feature qkv key pattern (0, 0) value pattern (answer first) (0, 1)
+   +0.227  feature qkv key pattern (0, 1) value pattern (answer first) (0, 1)
+   -0.201  feature qkv key pattern (0, 1) value pattern (answer first) (0, 0)
+   +0.089  feature qv  key pattern (0,) value pattern (answer first) (0, 0)
+   +0.089  feature kv  key pattern (0,) value pattern (answer first) (0, 0)
+   +0.089  feature v   key pattern () value pattern (answer first) (0, 0)
+   -0.054  feature v   key pattern () value pattern (answer first) (0, 1)
+   -0.054  feature qv  key pattern (0,) value pattern (answer first) (0, 1)
+   -0.054  feature kv  key pattern (0,) value pattern (answer first) (0, 1)
+   +0.035  feature k   key pattern (0,) value pattern (answer first) (0,)
+   +0.026  feature qk  key pattern (0, 1) value pattern (answer first) (0,)
+   +0.009  feature q   key pattern (0,) value pattern (answer first) (0,)
+   +0.009  feature qk  key pattern (0, 0) value pattern (answer first) (0,)
+   +0.009  feature 1   key pattern () value pattern (answer first) (0,)
