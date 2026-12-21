@@ -76,7 +76,8 @@ def fit(Bs, X, Y, lam=1e-9):
         W = np.linalg.lstsq(X, Y, rcond=None)[0].T
         return W, 0.0
     F = np.stack([(X @ B.T).ravel() for B in Bs], 1)
-    c = np.linalg.solve(F.T @ F + lam * np.eye(len(Bs)), F.T @ Y.ravel())
+    G = F.T @ F
+    c = np.linalg.solve(G + (lam * np.trace(G) / len(Bs) + 1e-12) * np.eye(len(Bs)), F.T @ Y.ravel())
     r = Y.ravel() - F @ c
     dof = max(Y.size - np.linalg.matrix_rank(F), 1)
     return np.tensordot(c, Bs, 1), float(r @ r / dof / (Y.ravel() @ Y.ravel() + 1e-300))
@@ -90,8 +91,10 @@ def build(maps):
     """Return dict name -> predictor-builder (X, Y) -> W."""
     out = {"dense": lambda X, Y: fit(None, X, Y)[0]}
     B = bicommutant(maps); out["bicomm"] = lambda X, Y, B=B: fit(B, X, Y)[0]
+    out["bicomm_ridge"] = lambda X, Y, B=B: fit(B, X, Y, lam=1e-2)[0]
     S = span(maps); out["span"] = lambda X, Y, S=S: fit(S, X, Y)[0]
-    P = perm_basis(maps); out["perm"] = lambda X, Y, P=P: fit(P, X, Y)[0]
+    if maps[0].shape[0] <= 8:  # n! enumeration, as in the canon
+        P = perm_basis(maps); out["perm"] = lambda X, Y, P=P: fit(P, X, Y)[0]
     bases, seen = [], []
     for T in maps:
         b = bicommutant([T])

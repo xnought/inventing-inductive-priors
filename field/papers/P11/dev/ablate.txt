@@ -1,0 +1,8 @@
+orth_circ8     sup=8  noise0: full 0.000 no-bicomm 0.000 | noise0.1: full 0.000 no-bicomm 0.006
+orth_circ8     sup=4  noise0: full 0.000 no-bicomm 0.717 | noise0.1: full 0.000 no-bicomm 0.717
+circ8_perm     sup=8  noise0: full 0.000 no-bicomm 0.000 | noise0.1: full 0.000 no-bicomm 0.268
+circ8_perm     sup=4  noise0: full 0.000 no-bicomm 0.000 | noise0.1: full 0.001 no-bicomm 0.643
+orth_block2    sup=8  noise0: full 0.000 no-bicomm 0.736 | noise0.1: full 0.082 no-bicomm 0.736
+orth_block2    sup=4  noise0: full 0.000 no-bicomm 0.741 | noise0.1: full 0.088 no-bicomm 0.741
+orth_block4    sup=8  noise0: full 0.491 no-bicomm 0.750 | noise0.1: full 0.491 no-bicomm 0.750
+orth_block4    sup=4  noise0: full 0.493 no-bicomm 0.748 | noise0.1: full 0.494 no-bicomm 0.748

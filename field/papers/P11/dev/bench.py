@@ -23,6 +23,9 @@ def fams(rng):
      "orth_circ_plus_sym": lambda: Q.T @ c3() @ Q + rng.normal() * one,
      "orth_circ8": lambda: Q.T @ T.circulant(n, {o: rng.normal() for o in range(8)}) @ Q,
      "orth_block2": lambda: Q.T @ np.kron(np.eye(4), np.ones((2, 2))) * 0 + Q.T @ __import__("scipy.linalg").linalg.block_diag(*[rng.normal(size=(2, 2)) for _ in range(4)]) @ Q,
+     "orth_block4": lambda: Q.T @ __import__("scipy.linalg").linalg.block_diag(*[rng.normal(size=(4, 4)) for _ in range(2)]) @ Q,
+     "rank1_random": lambda: np.outer(rng.normal(size=n), rng.normal(size=n)),
+     "random_orth": lambda: np.linalg.qr(rng.normal(size=(n, n)))[0],
      "random_dense": lambda: rng.normal(size=(n, n)),
     }
 def run(fam, seed, noise=0.0):
