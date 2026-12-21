@@ -1,0 +1,10 @@
+n= 4 shift=False:   12 free parameters (unconstrained pair: 20); coarse layer has 4 free; 8 fine-only directions (detail that averaging cannot see)
+n= 4 shift=True :    6 free parameters (unconstrained pair: 20); coarse layer has 2 free; 4 fine-only directions (detail that averaging cannot see)
+n= 8 shift=False:   48 free parameters (unconstrained pair: 80); coarse layer has 16 free; 32 fine-only directions (detail that averaging cannot see)
+n= 8 shift=True :   12 free parameters (unconstrained pair: 80); coarse layer has 4 free; 8 fine-only directions (detail that averaging cannot see)
+n=16 shift=False:  192 free parameters (unconstrained pair: 320); coarse layer has 64 free; 128 fine-only directions (detail that averaging cannot see)
+n=16 shift=True :   24 free parameters (unconstrained pair: 320); coarse layer has 8 free; 16 fine-only directions (detail that averaging cannot see)
+
+random compiled fine layer in the Haar (average | difference) basis, max |entry| per block:
+  avg->avg 0.33   diff->avg 4.38e-16
+  avg->diff 0.69  diff->diff 0.45
