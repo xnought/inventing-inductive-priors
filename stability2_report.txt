@@ -1,0 +1,33 @@
+group    train MSE  test   lrs-ok  best-lr  candidate (act,center,scale,axis,skip,outnorm,gain)
+top         0.000   1.551   2      0.003   abs,0,rms,feat,off,1,0.5
+top         0.000   1.696   3      0.01    tanh,1,meanabs,feat,off,0,0.5
+top         0.000   1.714   3      0.03    sin,1,meanabs,feat,off,0,0.5
+top         0.000   1.673   4      0.03    sin,0,meanabs,feat,off,0,0.5
+top         0.000   1.736   3      0.01    swish,0,rms,feat,off,0,0.5
+top         0.000   1.648   2      0.01    tanh,0,meanabs,feat,off,1,0.5
+top         0.001   1.701   4      0.01    elu,1,meanabs,feat,off,0,0.5
+top         0.001   1.808   3      0.01    swish,0,rms,feat,off,1,sqrt2
+top         0.001   1.695   4      0.03    sigmoid,1,meanabs,feat,off,0,1
+top         0.003   1.693   3      0.03    tanh,0,rms,feat,off,0,0.5
+top         0.004   1.716   4      0.03    sigmoid,1,rms,feat,off,0,1
+top         0.010   1.733   4      0.03    elu,0,rms,batch,off,0,1
+top         0.012   1.859   4      0.1     sin,1,rms,batch,off,0,0.5
+top         0.014   1.792   3      0.03    elu,1,meanabs,batch,off,1,1
+top         0.018   1.879   3      0.01    tanh,1,meanabs,batch,off,1,0.5
+top         0.021   1.795   3      0.03    sigmoid,1,meanabs,batch,off,1,sqrt2
+top         0.103   1.156   3      0.1     square,1,maxabs,batch,scaled,1,0.5
+top         0.114   1.174   2      0.3     square,1,maxabs,batch,scaled,1,sqrt2
+top         0.123   1.137   2      0.3     square,1,maxabs,batch,scaled,1,1
+top         0.998   1.022   0      0.003   softplus,0,meanabs,batch,off,1,1
+control     0.000   1.547   4      0.3     hardtanh,1,rms,feat,scaled,0,0.5
+control     0.000   1.687   5      0.3     sin,1,maxabs,feat,add,1,0.5
+control     0.503   1.334   0      0.01    swish,0,meanabs,batch,add,1,2
+control     0.918   1.041   0      0.01    sigmoid,0,maxabs,batch,scaled,0,sqrt2
+control     0.974   1.031   0      0.03    identity,0,meanabs,batch,off,0,1
+control     0.998   1.020   0      0.3     square,1,maxabs,batch,off,1,1
+control     0.998   1.020   0      0.003   sin,1,rms,batch,off,0,2
+control     0.998   1.020   0      0.003   sigmoid,1,none,batch,off,0,0.5
+control       inf     inf   0      0.003   softplus,0,rms,feat,add,0,sqrt2
+control       inf     inf   0      0.003   swish,1,none,batch,off,0,2
+top: 20 trained, 19 reach train MSE < 0.5, median train MSE 0.004, mean lrs-ok 2.95
+control: 10 trained, 2 reach train MSE < 0.5, median train MSE 0.998, mean lrs-ok 0.90

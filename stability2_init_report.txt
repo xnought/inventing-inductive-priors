@@ -1,0 +1,11 @@
+relu,0,none,-,off,0,0.5          train 0.998 lrs-ok 0 best-lr 0.003
+relu,0,none,-,off,0,1            train 0.386 lrs-ok 1 best-lr 0.01
+relu,0,none,-,off,0,2            train inf lrs-ok 0 best-lr 0.003
+relu,0,none,-,off,0,sqrt2        train 0.002 lrs-ok 3 best-lr 0.03
+relu,0,none,-,scaled,0,1         train 0.435 lrs-ok 1 best-lr 0.01
+relu,1,rms,batch,off,0,1         train 0.033 lrs-ok 5 best-lr 0.1
+relu,1,rms,feat,off,0,1          train 0.028 lrs-ok 2 best-lr 0.003
+tanh,0,none,-,off,0,1            train 0.004 lrs-ok 5 best-lr 0.1
+tanh,0,none,-,off,0,sqrt2        train 0.000 lrs-ok 3 best-lr 0.03
+
+[exited with code 0]
