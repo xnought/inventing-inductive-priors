@@ -1,0 +1,43 @@
+group    train MSE  test   lrs-ok  best-lr  candidate (act,center,scale,axis,skip,outnorm,gain)
+top         0.080   2.155   4      0.3     swish,1,maxabs,feat,scaled,1,0.5
+top         0.214   1.335   2      0.3     swish,1,maxabs,batch,scaled,1,sqrt2
+top         0.250   1.285   2      0.3     swish,1,maxabs,batch,scaled,1,1
+top         0.322   1.281   1      0.3     elu,1,maxabs,batch,scaled,1,2
+top         0.334   1.297   1      0.3     swish,0,maxabs,batch,scaled,1,1
+top         0.399   1.826   1      0.1     swish,1,maxabs,batch,scaled,0,1
+top         0.455   1.578   1      0.1     square,0,maxabs,batch,scaled,0,0.5
+top         0.573   1.164   0      0.3     square,0,maxabs,batch,scaled,1,1
+top         0.630   1.410   0      0.03    swish,1,maxabs,batch,scaled,0,sqrt2
+top         0.900   1.101   0      0.003   sigmoid,1,meanabs,feat,off,0,0.5
+top         0.990   1.017   0      0.003   sigmoid,0,rms,batch,off,0,2
+top         0.996   1.020   0      0.03    identity,1,rms,feat,off,0,0.5
+top         0.996   1.019   0      0.03    sigmoid,1,maxabs,feat,off,1,0.5
+top         0.997   1.018   0      0.003   identity,1,meanabs,feat,off,0,0.5
+top         0.997   1.020   0      0.01    elu,1,rms,feat,off,1,0.5
+top         0.998   1.020   0      0.1     relu,0,rms,feat,off,0,sqrt2
+top         0.998   1.018   0      0.01    identity,0,rms,feat,off,1,0.5
+top         0.998   1.020   0      0.003   leaky,0,rms,feat,off,0,0.5
+top         0.998   1.020   0      0.003   sigmoid,1,rms,feat,off,1,1
+top         1.002   1.031   0      0.003   relu,0,rms,feat,off,1,sqrt2
+control     0.000   1.543   3      0.03    hardtanh,0,rms,feat,add,1,0.5
+control     0.000   1.621   2      0.01    tanh,1,maxabs,feat,add,0,0.5
+control     0.014   1.542   3      0.01    sigmoid,1,meanabs,batch,add,1,sqrt2
+control     0.847   1.070   0      0.01    tanh,0,none,-,off,0,1
+control     0.960   1.052   0      0.003   sigmoid,0,meanabs,feat,scaled,0,1
+control     0.991   1.020   0      0.01    square,0,rms,batch,add,1,0.5
+control     0.996   1.023   0      0.003   sin,1,meanabs,batch,add,1,2
+control     0.998   1.020   0      0.3     sigmoid,0,rms,batch,off,0,0.5
+control     1.037   1.097   0      0.003   sin,0,meanabs,batch,add,0,2
+control       inf     inf   0      0.003   identity,0,meanabs,batch,add,0,1
+top: 20 trained, 7 reach train MSE < 0.5, median train MSE 0.990, mean lrs-ok 0.60
+control: 10 trained, 3 reach train MSE < 0.5, median train MSE 0.991, mean lrs-ok 0.80
+--- contrasts
+relu,0,none,-,off,0,sqrt2          train 0.567 lrs-ok 0
+relu,0,none,-,scaled,0,sqrt2       train inf lrs-ok 0
+relu,0,rms,feat,off,0,sqrt2        train 0.998 lrs-ok 0
+relu,1,rms,feat,off,0,sqrt2        train 0.998 lrs-ok 0
+relu,1,rms,feat,scaled,0,sqrt2     train inf lrs-ok 0
+tanh,0,none,-,off,0,sqrt2          train 0.995 lrs-ok 0
+tanh,0,none,-,scaled,0,sqrt2       train 0.000 lrs-ok 3
+tanh,1,rms,feat,off,0,sqrt2        train 0.999 lrs-ok 0
+tanh,1,rms,feat,scaled,0,sqrt2     train 0.000 lrs-ok 3

@@ -158,6 +158,10 @@ def train_one(cfg):
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
+    import os
+    if os.environ.get("DEPTH") or (cmd == "one" and len(sys.argv) > 3):  # deeper variants: DEPTH=100 ... / one <cfg> 100
+        DEPTH = int(sys.argv[3]) if cmd == "one" and len(sys.argv) > 3 else int(os.environ["DEPTH"])
+    TAG = "" if DEPTH == 20 else f"_d{DEPTH}"
     if cmd == "screen":
         X, Y, _, _ = make_data()
         cfgs = [(a, n, s, o, g) for a in ACTS for n in NORMS for s in SKIPS for o in (0, 1) for g in GAINS
@@ -167,7 +171,7 @@ if __name__ == "__main__":
         fail = [k for k in res if not passes(res[k])]
         random.seed(0)
         top, ctrl = ok[:20], random.sample(fail, 10)
-        json.dump({"screen": res, "top": top, "control": ctrl}, open("stability2_screen.json", "w"))
+        json.dump({"screen": res, "top": top, "control": ctrl}, open(f"stability2_screen{TAG}.json", "w"))
         print(f"{len(cfgs)} candidates screened, {len(ok)} pass ({100 * len(ok) / len(cfgs):.0f}%)")
         from collections import Counter
         frac = lambda idx: {k: f"{sum(1 for c in ok if c.split(',')[idx] == k)}/{sum(1 for c in res if c.split(',')[idx] == k)}"
@@ -175,11 +179,11 @@ if __name__ == "__main__":
         print("pass counts by activation:", frac(0)); print("by scale stat:", frac(2)); print("by axis:", frac(3))
         print("by skip:", frac(4)); print("by gain:", frac(6))
         print("top 20 by screen:"); [print("  ", k, {a: round(b, 2) for a, b in res[k].items()}) for k in top]
-        print("ARGS " + ";".join("one " + k for k in top + ctrl))
+        print("ARGS " + ";".join(f"one {k}" + (f" {DEPTH}" if TAG else "") for k in top + ctrl))
     elif cmd == "one":
         print("RESULT " + json.dumps(train_one(dec(sys.argv[2]))))
     elif cmd == "report":
-        sc = json.load(open("stability2_screen.json"))
+        sc = json.load(open(f"stability2_screen{TAG}.json"))
         rows = {r["cfg"]: r for r in (json.loads(l[7:]) for l in open(sys.argv[2]) if l.startswith("RESULT "))}
         print("group    train MSE  test   lrs-ok  best-lr  candidate (act,center,scale,axis,skip,outnorm,gain)")
         for grp in ("top", "control"):
