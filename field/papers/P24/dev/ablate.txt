@@ -1,0 +1,9 @@
+full P24                                      filters 0.0000 | circ8 0.0000 | diag 0.0000 | row2 0.0000 | blocks2 0.0000 | block44 0.4952 | dim7 0.0000 | dim8 0.0000 | dim9 0.7582 | col2 0.7762 | iid 0.7672 | curves 0.0022 | c_k2 0.0439 | c_k3 0.0135 | c_k6 0.0316 | c_noise 1.2074
+- support certification (always span)         filters 0.0000 | circ8 0.0000 | diag 0.0000 | row2 1.1279 | blocks2 1.0793 | block44 1.4967 | dim7 0.0000 | dim8 0.0000 | dim9 0.3124 | col2 1.1822 | iid 1.5710
+- overidentification certificate              filters 0.0000 | circ8 0.0000 | diag 0.0000 | row2 0.0000 | blocks2 0.0000 | block44 0.4952 | dim7 0.0000 | dim8 0.7525 | dim9 0.7582 | col2 0.7762 | iid 0.7672
+- span prior                                  filters 0.0000 | circ8 0.0000 | diag 0.0000 | row2 0.0000 | blocks2 0.0000 | block44 0.4952 | dim7 0.7512 | dim8 0.7525 | dim9 0.7582 | col2 0.7762 | iid 0.7672
+- intertwiner prior                           filters 0.0000 | circ8 0.0000 | diag 0.0000 | row2 0.7494 | blocks2 0.7557 | block44 0.7464 | dim7 0.0000 | dim8 0.0000 | dim9 0.7582 | col2 0.7762 | iid 0.7672
+intertwiner one-sided (P = Q, bicommutant)    filters 0.0000 | circ8 0.0000 | diag 0.0000 | row2 0.7494 | blocks2 0.7557 | block44 0.4952 | dim7 0.0000 | dim8 0.0000 | dim9 0.7582 | col2 0.7762 | iid 0.7672
+- curve certification: canon class k=1        curves 0.0022 | c_k2 0.2011 | c_k3 0.1094 | c_k6 0.1330 | c_noise 1.4324
+- curve certification: largest class k=4+lin  curves 0.0075 | c_k2 0.0393 | c_k3 0.0165 | c_k6 0.0297 | c_noise 1.8686
+data count as selector (drop unidentified kinks) curves 0.0352 | c_k2 0.1423 | c_k3 0.0261 | c_k6 0.0301 | c_noise 1.2074
