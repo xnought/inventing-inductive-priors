@@ -1,0 +1,51 @@
+
+108 candidates, best 40 by test MSE
+  test MSE  train   lrs-ok/5  best-lr  act        norm                 skip    outnorm
+    0.271   0.173    4       0.003   sigmoid    center+rms/feat      scaled  yes
+    0.275   0.199    4       0.003   identity   center+rms/feat      scaled  yes
+    0.284   0.181    2       0.003   identity   center+rms/feat      off     no
+    0.285   0.143    3       0.01    identity   center+rms/feat      scaled  no
+    0.288   0.181    3       0.003   identity   center+rms/feat      off     yes
+    0.290   0.242    1       0.003   sigmoid    center+rms/feat      scaled  no
+    0.297   0.243    2       0.01    sigmoid    none                 scaled  no
+    0.302   0.135    3       0.003   identity   center+rms/feat      add     yes
+    0.303   0.168    5       0.003   tanh       none                 scaled  no
+    0.316   0.280    3       0.003   identity   none                 scaled  no
+    0.317   0.283    2       0.003   identity   none                 off     no
+    0.322   0.117    4       0.003   tanh       center+rms/feat      scaled  no
+    0.324   0.145    4       0.003   sin        none                 scaled  no
+    0.330   0.099    4       0.003   tanh       center+rms/feat      scaled  yes
+    0.331   0.155    4       0.003   elu        center+rms/feat      scaled  yes
+    0.333   0.113    4       0.003   hardtanh   none                 scaled  no
+    0.343   0.157    2       0.003   softplus   center+rms/feat      scaled  yes
+    0.346   0.167    3       0.003   elu        center+rms/feat      scaled  no
+    0.348   0.200    3       0.003   elu        none                 scaled  no
+    0.353   0.082    3       0.003   sigmoid    center+rms/feat      add     yes
+    0.362   0.000    3       0.1     sigmoid    center+rms/feat      off     no
+    0.364   0.071    4       0.003   hardtanh   center+rms/feat      scaled  no
+    0.365   0.226    3       0.003   swish      none                 scaled  no
+    0.367   0.072    4       0.003   hardtanh   center+rms/feat      scaled  yes
+    0.368   0.076    4       0.003   sin        center+rms/feat      scaled  no
+    0.369   0.223    1       0.003   softplus   none                 scaled  no
+    0.375   0.070    4       0.003   sin        center+rms/feat      scaled  yes
+    0.384   0.107    1       0.003   identity   center+rms/feat      add     no
+    0.384   0.001    4       0.1     tanh       none                 off     no
+    0.391   0.136    2       0.003   swish      center+rms/feat      scaled  no
+    0.393   0.204    2       0.003   leaky      none                 scaled  no
+    0.403   0.111    1       0.003   swish      center+rms/feat      scaled  yes
+    0.406   0.197    2       0.003   relu       none                 scaled  no
+    0.409   0.000    2       0.1     hardtanh   none                 off     no
+    0.421   0.001    4       0.1     sin        none                 off     no
+    0.425   0.009    2       0.03    sigmoid    center+rms/feat      off     yes
+    0.435   0.004    3       0.1     leaky      none                 off     no
+    0.438   0.000    3       0.1     elu        none                 off     no
+    0.441   0.062    1       0.003   softplus   center+rms/feat      add     yes
+    0.451   0.091    1       0.003   leaky      center+rms/feat      scaled  no
+
+marginals (mean learning rates that train out of 5, mean best test MSE capped at 2, count):
+  skip: {'add': (0.31, 1.286, 36), 'scaled': (2.19, 0.663, 36), 'off': (0.83, 0.682, 36)}
+  outnorm (normed candidates only): {'n/a': (1.36, 1.089, 36), 0: (0.78, 0.908, 36), 1: (1.19, 0.634, 36)}
+  norm: {'none': (1.36, 1.089, 36), 'center+rms/feat': (0.99, 0.771, 72)}
+  act (stage 1): {'identity': (2.33, 0.495), 'tanh': (2.0, 0.54), 'sin': (1.89, 0.582), 'sigmoid': (1.67, 0.777), 'elu': (1.56, 0.62), 'hardtanh': (1.56, 0.67), 'leaky': (0.78, 0.838), 'swish': (0.67, 0.744), 'relu': (0.44, 0.871), 'softplus': (0.44, 1.03), 'abs': (0.0, 1.654), 'square': (0.0, 1.706)}
+
+activations by best configuration: ['sigmoid', 'identity', 'tanh', 'sin', 'elu', 'hardtanh', 'softplus', 'swish', 'leaky', 'relu', 'square', 'abs']
